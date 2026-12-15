@@ -1,0 +1,54 @@
+{
+  "realm": "rhaf-agentic",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      { "name": "order:create" },
+      { "name": "order:read" },
+      { "name": "agent:order:create" },
+      { "name": "agent:order:read" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "developer-cli",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "agent-cli",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "order-service",
+      "bearerOnly": true
+    }
+  ],
+  "users": [
+    {
+      "username": "developer",
+      "enabled": true,
+      "email": "developer@example.test",
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Developer",
+      "requiredActions": [],
+      "credentials": [{ "type": "password", "value": "developer", "temporary": false }],
+      "realmRoles": ["order:create", "order:read"]
+    },
+    {
+      "username": "order-agent",
+      "enabled": true,
+      "email": "order-agent@example.test",
+      "emailVerified": true,
+      "firstName": "Order",
+      "lastName": "Agent",
+      "requiredActions": [],
+      "credentials": [{ "type": "password", "value": "order-agent", "temporary": false }],
+      "realmRoles": ["agent:order:create", "agent:order:read"]
+    }
+  ]
+}

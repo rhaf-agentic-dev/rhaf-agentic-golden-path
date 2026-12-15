@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhaf-agentic:orders:order-created:v1",
+  "title": "Order created event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "eventType", "occurredAt", "orderId", "customerId", "sku", "quantity"],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": { "const": "order.created.v1" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "orderId": { "type": "string", "format": "uuid" },
+    "customerId": { "type": "string", "minLength": 1 },
+    "sku": { "type": "string", "minLength": 1 },
+    "quantity": { "type": "integer", "minimum": 1 }
+  }
+}
+
