@@ -1,11 +1,13 @@
 # RHAF agentic golden path
 
-This repository is building a Day 1 reference application for agentic development with
-Red Hat Application Foundations technologies.
+This project demonstrates an order-fulfillment use case built with Red Hat Application
+Foundations. A developer uses an AI coding assistant to create a secured Quarkus application
+that accepts orders through REST or an agent-facing MCP interface. Orders then flow through
+Kafka, Camel, Apicurio Registry, and AMQ Broker before being processed by a fulfillment worker,
+showing how agentic development can accelerate a realistic enterprise integration workflow.
 
-The reference flow starts with a secured Quarkus order service exposing both REST and MCP
-interfaces. Both adapters invoke the same application service. An order event is published to
-Kafka, validated and routed by Camel, queued in AMQ Broker, and processed by a Quarkus worker.
+Both REST and MCP are adapters over the same application service. Keycloak authenticates and
+authorizes their callers, while versioned event schemas define the contracts between services.
 
 ## Implemented application slices
 
